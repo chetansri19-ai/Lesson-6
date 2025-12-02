@@ -21,6 +21,26 @@ Soda=3
 Juice=4
 Water=2
 
+# Price lookup dictionary
+prices = {
+    "omelette": 5,
+    "coffee": 3,
+    "toast": 2,
+    "salad": 7,
+    "soup": 6,
+    "steak": 20,
+    "pasta": 15,
+    "fish": 18,
+    "chicken burger": 16,
+    "vegetarian burger": 14,
+    "ice cream": 5,
+    "cake": 6,
+    "pie": 4,
+    "soda": 3,
+    "juice": 4,
+    "water": 2
+}
+
 print("Welcome to the Restaurant!")
 print("Here is our menu:")
 wheretogo=input("Would you like to see Breakfast, Starters, Main Course, Dinners, Desserts, or Beverages? ").strip().lower()
@@ -55,6 +75,6 @@ if goback=="yes":
 else:
     print("Thank you for visiting! Have a great day!")
 whatdotheywant2=input("What would you like to order from this section? ").strip().lower()
-print("You have ordered:", whatdotheywant2 + whatdotheywant)
-totalcost=whatdotheywant + whatdotheywant2
-print("Your total cost is:", totalcost)
+print("You have ordered:", whatdotheywant2 + " and " + whatdotheywant)
+totalcost = prices.get(whatdotheywant, 0) + prices.get(whatdotheywant2, 0)
+print("Your total cost is: $" + str(totalcost))
